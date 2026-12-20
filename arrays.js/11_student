@@ -1,4 +1,3 @@
-//["Anu", "Meera", "Vikram"];
 const students = [
   {name: "Anu", marks: 80},
   {name: "Rahul", marks: 65},

@@ -74,18 +74,34 @@ const shipments = [
   },
 ];
 
-const getObject = (shipment) => {
-  const {id, cargo} = shipment;
-  const validCargoShipment = cargo.filter((cargo) => cargo.hazardous);
-  const item = validCargoShipment.map((cargo) => cargo.item);
-  const totalValue = validCargoShipment.map(mul).reduce(add, 0);
+// const getObject = (shipment) => {
+//   const {id, cargo} = shipment;
+//   const validCargo = cargo.filter((cargo) => cargo.hazardous);
+//   const item = validCargo.map((cargo) => cargo.item);
+//   const totalValue = validCargo.map(mul).reduce(add, 0);
 
-  return {shipmentId: id, item, totalValue};
-};
+//   return {shipmentId: id, item, totalValue};
+// };
 
 const mul = (cargo) => cargo.valuePerUnit * cargo.weight;
 
 const add = (accumulater, elment) => accumulater + elment;
+
+// const isStatusValid = (shipment) => shipment.status !== "CANCELLED";
+
+// const hasMinVal = (shipment) =>
+//   shipment.cargo.map(mul).reduce(add, 0) >= minValue;
+
+// const getHazardousManifest = (shipments) => {
+//   const validShipment = shipments.filter(isStatusValid).filter(hasMinVal);
+//   const result = validShipment.map(getObject);
+
+//   return result;
+// };
+
+// const minValue = 60000;
+
+// console.log(getHazardousManifest(shipments));
 
 const isStatusValid = (shipment) => shipment.status !== "CANCELLED";
 
@@ -94,11 +110,10 @@ const hasMinVal = (shipment) =>
 
 const getHazardousManifest = (shipments) => {
   const validShipment = shipments.filter(isStatusValid).filter(hasMinVal);
-  const result = validShipment.map(getObject);
+  const validCargo = validShipment.map(getObject);
 
-  return result;
+  return validCargo;
 };
 
 const minValue = 60000;
-
-console.log(getHazardousManifest(shipments));
+console.log(getHazardousManifest(shipments, minValue));

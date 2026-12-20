@@ -1,0 +1,191 @@
+// const marks = [85, 72, 91, 32, 68];
+// const result = marks.some((element) => element < 40);
+// console.log(result);
+
+// const result = marks.every((element) => element <= 40);
+// console.log(result);
+
+// const usernames = ["alice", "bob", "charlie", "david"];
+// const result = usernames.every((string) => string.length >= 3);
+// console.log(result);
+
+// const scores = [45, 78, 92, 105, 67];
+// const result = scores.some((score) => score > 100);
+// console.log(result);
+
+// console.log([].some((n) => n > 0));
+// console.log([].every((n) => n > 0));
+// console.log([].some((n) => true));
+// console.log([].every((n) => false));
+
+// const numbers = [
+//   [1, 2],
+//   [3, 4],
+//   [5, 6],
+// ];
+// const result = numbers.flat(1);
+// console.log(result);
+
+// const numbers = [1, [2, [3, 4]], [5, [6, 7]]];
+// const result = numbers.flat(Infinity);
+// console.log(result);
+
+// const sentences = [
+//   "JavaScript is fun",
+//   "Arrays are useful",
+//   "Functions are powerful",
+// ];
+// // const result = sentences.flatMap((sentence) => sentence.split(" "));
+// const result = sentences.map((sentence) => sentence.split(" ")).flat();
+// console.log(result);
+
+// const numbers = [1, 2, 3, 4];
+// const result = numbers.flatMap((number) => [number, number]);
+// console.log(result);
+
+// const numbers = [1, 2, 3, 4, 5];
+// const result = numbers
+//   .filter((number) => number % 2 === 0)
+//   .flatMap((number) => [number, number ** 2]);
+
+// console.log(result);
+
+// const numbers = [1, 2, 3, 4, 5];
+// const result = numbers.flatMap((number) =>
+//   number % 2 === 0 ? [number, number ** 2] : [],
+// );
+
+// console.log(result);
+
+// const students = [
+//   {name: "Alice", subjects: ["Math", "Science"]},
+//   {name: "Bob", subjects: ["English", "History"]},
+//   {name: "Charlie", subjects: ["Math", "Art"]},
+// ];
+// const result = students.flatMap((student) => student.subjects);
+
+// // console.log(result);
+
+// const numbers = [12, 34, 56];
+// const result = numbers
+//   .map((number) => number + "")
+//   .map((string) => string.split(""))
+//   .flat()
+//   .map((string) => Number(string));
+
+// const numbers = [12, 34, 56];
+// const result = numbers
+//   .flatMap((number) => number.toString().split(""))
+//   .map((string) => Number(string));
+
+// const characters = ["H", "E", "L", "L", "O"];
+// const result = characters.reduceRight(
+//   (accumulator, character) => accumulator + character,
+//   "",
+// );
+
+// console.log(result);
+
+// const numbers = [20, 5, 2];
+
+// const result = numbers.reduceRight((acc, n) => {
+//   return acc - n;
+// });
+
+// console.log(result);
+
+// const numbers = [3, 2, 2];
+// const result = numbers.reduceRight((acc, num) => {
+//   return acc ** num;
+// });
+
+// console.log(result);
+
+// const words = ["JavaScript", "is", "interesting"];
+// const result = words.reduceRight((acc, string) => {
+//   return acc + " " + string;
+// });
+
+// console.log(result);
+
+// const numbers = [1, 2, 5, 7];
+// const result = numbers.every((number) => number > 0);
+// console.log(result);
+
+// const usernames = ["alice", "bob", "charlie", "davidgdswrv"];
+// const result = usernames.some((string) => string.length > 10);
+// console.log(result);
+
+// const numbers = [
+//   [1, 2, 3],
+//   [4, 5, 6],
+//   [7, 8, 9],
+// ];
+
+// const result = numbers
+//   .flatMap((number) => number)
+//   .filter((number) => number % 2 === 0);
+// console.log(result);
+
+const students = [
+  {name: "Alice", marks: 85},
+  {name: "Bob", marks: 72},
+  {name: "Charlie", marks: 91},
+  {name: "David", marks: 65},
+];
+
+// Whether every student has passed.
+// const result = students.every((student) => student.marks > 35);
+
+// Whether at least one student has scored above 90.
+// const result = students.some((student) => student.marks > 90);
+
+// Whether every student has a name containing at least three characters.
+// const result = students.every((student) => student.name.length >= 3);
+
+// console.log(result);
+
+// const numbers = [1, 2, 3, 4, 5];
+// const result = numbers.flatMap((num, index, array) =>
+//   array.slice(0, index + 1),
+// );
+
+// console.log(result);
+
+// const groupTasksByStatus = (task) => task.status;
+
+// const tasks = [
+//   {title: "Read the lesson", status: "done"},
+//   {title: "Write tests", status: "todo"},
+//   {title: "Run the examples", status: "done"},
+// ];
+
+// const result = Object.groupBy(tasks, groupTasksByStatus);
+// console.log(result);
+
+// const animals = ["cat", "dog", "cow", "duck"];
+
+// const groupWordsByFirstLetter = (animal) => animal.at(0);
+// const result = Object.groupBy(animals, groupWordsByFirstLetter);
+
+// console.log(result);
+
+// const temperatures = [-2, 0, 4, -5, 0];
+
+// const groupTemperatures = (temperature) => {
+//   if (temperature < 0) return " belowFreezing";
+//   if (temperature === 0) return " freezing";
+//   return " aboveFreezing";
+// };
+
+// const result = Object.groupBy(temperatures, groupTemperatures);
+
+// console.log(result);
+
+const groupScores = (score) => {
+  if (score >= 50) return "pass";
+  return "retry";
+};
+
+const result = Object.groupBy([], groupScores);
+console.log(result);
